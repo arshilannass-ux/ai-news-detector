@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Fake News Detector</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🧠 AI Fake News Detector</h1>
+
+        <div class="accuracy-box">
+            Model Accuracy: {{accuracy}}%
+        </div>
+
+        <form method="POST">
+
+            <textarea
+                name="news"
+                placeholder="Paste news article here..."
+                required
+            ></textarea>
+
+            <button type="submit">
+                CHECK NEWS
+            </button>
+
+        </form>
+
+        {% if result %}
+
+        <div class="
+        result
+        {% if 'REAL' in result %}
+        real
+        {% else %}
+        fake
+        {% endif %}
+        ">
+
+            <h2>{{ result }}</h2>
+
+            <p>
+                Confidence: {{confidence}}%
+            </p>
+
+            <div class="bar">
+
+                <div
+                    class="fill"
+                    style="width: {{confidence}}%;"
+                ></div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>
